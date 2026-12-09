@@ -17,8 +17,8 @@ export default function Home() {
                 }
             });
 
-            console.log(response.data.results);
-            setFilmes(response.data.results);
+            //console.log(response.data.results.slice(0, 10));
+            setFilmes(response.data.results.slice(0, 10));
         }
 
         loadFilmes();
@@ -26,8 +26,20 @@ export default function Home() {
 
     return (
         <>
-            <div>
-                <h1>Bem vindo a Home</h1>
+            <div className="container">
+                <div className="lista-filme">
+                    {
+                        filmes.map((filme)=>{
+                        return(
+                        <article key={filme.id}>
+                            <strong>{filme.title}</strong>
+                        </article>
+                        )
+                        })
+                    }
+
+                </div>
+                
             </div>
         </>
     )
