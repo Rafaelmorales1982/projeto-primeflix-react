@@ -1,11 +1,14 @@
 
 import { useState, useEffect } from "react";
 import api from "../../services/api";
+import { Link } from "react-router-dom";
+import "./home.css";
 // Link para consumir API de filmes: https://api.themoviedb.org/3/movie/popular?api_key=YOUR_API_KEY&language=pt-BR&page=1
 // https://api.themoviedb.org/3/movie/now_playing?api_key=fbd0a3ec93c6a7ba1bb13581372fab15&language=pt-BR
 
 export default function Home() {
     const [filmes, setFilmes] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(()=>{
         async function loadFilmes(){
@@ -19,10 +22,22 @@ export default function Home() {
 
             //console.log(response.data.results.slice(0, 10));
             setFilmes(response.data.results.slice(0, 10));
+            setLoading(false);
         }
 
         loadFilmes();
     },[]);
+
+    // Ao carregar a página vai aparecer quando a internet estiver lenta
+    if(loading){
+        return(
+            <>
+                <div className="loading">
+                    <h2>Carregando filmes...</h2>
+                </div>
+            </>
+        )
+    }
 
     return (
         <>
@@ -33,6 +48,8 @@ export default function Home() {
                         return(
                         <article key={filme.id}>
                             <strong>{filme.title}</strong>
+                            <img src={`https://image.tmdb.org/t/p/original/${filme.poster_path}`} alt={filme.title} />
+                            <Link to={`/filme/${filme.id}`}>Acessar</Link>
                         </article>
                         )
                         })
